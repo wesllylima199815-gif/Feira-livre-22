@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pearson Specter - Conectando Oportunidades</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-principal: #070c14; /* Escurecido para destacar a noite de Wall Street */
+            --bg-card: #111a2b;
+            --texto-claro: #f4f6fa;
+            --texto-mutado: #7e8e9f;
+            --accent: #c5a880; /* Dourado corporativo */
+            --accent-hover: #b3946b;
+            --borda: #233149;
+            --sucesso: #2e7d32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Plano de fundo: Skyline Corporativo Noturno de Wall Street com Luzes Acessas */
+        body::before {
+            content: "";
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(transparent, rgba(7, 12, 20, 0.95)),
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" preserveAspectRatio="none"><defs><pattern id="janelas" width="12" height="18" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="4" height="6" fill="%23ffd580" opacity="0.45"/><rect x="8" y="3" width="4" height="6" fill="%23ffffff" opacity="0.15"/><rect x="2" y="11" width="4" height="6" fill="%23ffffff" opacity="0.25"/><rect x="8" y="11" width="4" height="6" fill="%23ffd580" opacity="0.55"/></pattern><pattern id="janelas-densas" width="8" height="12" patternUnits="userSpaceOnUse"><rect x="1" y="2" width="2" height="4" fill="%23ffd580" opacity="0.5"/><rect x="5" y="2" width="2" height="4" fill="%23ffffff" opacity="0.3"/><rect x="1" y="8" width="2" height="4" fill="%23ffffff" opacity="0.1"/><rect x="5" y="8" width="2" height="4" fill="%23ffd580" opacity="0.45"/></pattern></defs><g opacity="0.25"><rect x="0" y="0" width="1200" height="320" fill="none"/><path d="M0,320 L0,220 L40,220 L40,160 L90,160 L90,260 L140,260 L140,110 L210,110 L210,320 Z" fill="%23111a2b"/><rect x="145" y="120" width="60" height="200" fill="url(%23janelas)"/><path d="M210,320 L210,180 L270,180 L270,80 L290,50 L310,80 L310,210 L360,210 L360,320 Z" fill="%23162238"/><rect x="275" y="90" width="30" height="230" fill="url(%23janelas-densas)"/><path d="M360,320 L360,140 L420,140 L420,320 Z" fill="%23111a2b"/><rect x="365" y="150" width="50" height="170" fill="url(%23janelas)"/><path d="M420,320 L420,190 L480,190 L480,95 L540,95 L540,320 Z" fill="%231a2942"/><rect x="485" y="105" width="50" height="215" fill="url(%23janelas-densas)"/><path d="M540,320 L540,150 L610,150 L610,60 L630,30 L650,60 L650,320 Z" fill="%23111a2b"/><rect x="545" y="160" width="60" height="160" fill="url(%23janelas)"/><rect x="615" y="70" width="30" height="250" fill="url(%23janelas-densas)"/><path d="M650,320 L650,170 L720,170 L720,110 L790,110 L790,320 Z" fill="%23162238"/><rect x="725" y="120" width="60" height="200" fill="url(%23janelas)"/><path d="M790,320 L790,130 L860,130 L860,200 L910,200 L910,320 Z" fill="%23111a2b"/><rect x="795" y="140" width="60" height="180" fill="url(%23janelas-densas)"/><path d="M910,320 L910,90 L980,90 L980,160 L1040,160 L1040,320 Z" fill="%231a2942"/><rect x="915" y="100" width="60" height="220" fill="url(%23janelas)"/><rect x="985" y="170" width="50" height="150" fill="url(%23janelas-densas)"/><path d="M1040,320 L1040,140 L1110,140 L1110,210 L1200,210 L1200,320 Z" fill="%23111a2b"/><rect x="1045" y="150" width="60" height="170" fill="url(%23janelas)"/></g></svg>');
+            background-size: cover;
+            background-position: bottom;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background-color: var(--bg-card);
+            border-radius: 4px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            border-top: 4px solid var(--accent);
+            z-index: 10;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            color: var(--texto-claro);
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header h1 span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .header p {
+            color: var(--texto-mutado);
+            margin-top: 8px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        /* Miniaturas de seleção menores */
+        .selecao-tipo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .opcao-card {
+            border: 1px solid var(--borda);
+            border-radius: 4px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .opcao-card i {
+            font-size: 1.5rem;
+            color: var(--texto-mutado);
+            margin-bottom: 6px;
+            transition: color 0.3s;
+        }
+
+        .opcao-card h3 {
+            font-size: 0.85rem;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .opcao-card:hover {
+            border-color: var(--accent);
+            background: rgba(197, 168, 128, 0.03);
+        }
+
+        .opcao-card.ativo {
+            border-color: var(--accent);
+            background: rgba(197, 168, 128, 0.08);
+        }
+
+        .opcao-card.ativo i {
+            color: var(--accent);
+        }
+
+        .btn-principal {
+            width: 100%;
+            background-color: var(--accent);
+            color: #070c14;
+            border: none;
+            padding: 14px;
+            border-radius: 2px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Telas Ocultas */
+        .tela-perfil {
+            display: none;
+        }
+
+        .perfil-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .perfil-header h2 {
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+        }
+
+        /* Inputs e Formulários */
+        .campo-grupo {
+            margin-bottom: 15px;
+        }
+
+        .campo-duplo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .campo-grupo label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .input-editavel {
+            width: 100%;
+            background: #070c14;
+            border: 1px solid var(--borda);
+            color: var(--texto-claro);
+            padding: 10px;
+            border-radius: 2px;
+            font-size: 0.9rem;
+            transition: border 0.2s;
+        }
+
+        .input-editavel:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        textarea.input-editavel {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        /* Lista de Vagas Cadastradas e Buscas */
+        .vagas-container {
+            margin-top: 25px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .vaga-card {
+            background: #070c14;
+            border: 1px solid var(--borda);
+            padding: 18px;
+            border-radius: 2px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .vaga-card h4 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .vaga-detalhes {
+            font-size: 0.85rem;
+            color: var(--texto-mutado);
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .vaga-detalhes span i {
+            color: var(--accent);
+            margin-right: 4px;
+        }
+
+        .vaga-requisitos {
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px;
+            border-left: 2px solid var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .btn-vaga-acao {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+
+        .btn-vaga-acao:hover {
+            background: var(--accent);
+            color: #070c14;
+        }
+
+        .vaga-badge-contador {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--borda);
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            border-radius: 10px;
+            color: var(--accent);
+        }
+
+        /* Buscador */
+        .busca-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .status-salvamento {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #4ade80;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .btn-voltar {
+            background: transparent;
+            color: var(--texto-mutado);
+            border: 1px solid var(--borda);
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            transition: all 0.2s;
+        }
+
+        .btn-voltar:hover {
+            color: var(--texto-claro);
+            border-color: var(--texto-mutado);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-card);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--borda);
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- TELA DE REGISTRO / LOGIN -->
+        <div id="tela-registro">
+            <div class="header">
+                <h1>Pearson <span>Specter</span></h1>
+                <p>Onde a ambição encontra a oportunidade de elite</p>
+            </div>
+
+            <div class="selecao-tipo">
+                <div class="opcao-card ativo" id="opt-candidato" onclick="selecionarTipo('candidato')">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <h3>Candidato</h3>
+                </div>
+                
+                <div class="opcao-card" id="opt-empresa" onclick="selecionarTipo('empresa')">
+                    <i class="fa-solid fa-building"></i>
+                    <h3>Corporativo</h3>
+                </div>
+            </div>
+
+            <button class="btn-principal" onclick="criarConta()">Entrar no Sistema</button>
+        </div>
+
+        <!-- PAINEL DA EMPRESA (CONTRATANDO) -->
+        <div id="perfil-empresa" class="tela-perfil">
+            <button class="btn-voltar" onclick="voltar()"><i class="fa-solid fa-arrow-left"></i> Sair</button>
+            
+            <div class="perfil-header">
+                <div>
+                    <h2>Painel de Recrutamento</h2>
+                    <p style="color: var(--texto-mutado); font-size: 0.85rem;">Publique vagas corporativas e gerencie currículos</p>
+                </div>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Cargo / Função</label>
+                <input type="text" id="vaga-cargo" class="input-editavel" placeholder="Ex: Advogado Associado Sênior">
+            </div>
+
+            <div class="campo-duplo">
+                <div class="campo-grupo">
+                    <label>Salário Mensal (R$)</label>
+                    <input type="text" id="vaga-salario" class="input-editavel" placeholder="Ex: 15.000,00">
+                </div>
+                <div class="campo-grupo">
+                    <label>Horário de Trabalho</label>
+                    <input type="text" id="vaga-horario" class="input-editavel" placeholder="Ex: 09h às 19h">
+                </div>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Dias da Semana</label>
+                <input type="text" id="vaga-dias" class="input-editavel" placeholder="Ex: Segunda a Sexta">
+            </div>
+
+            <div class="campo-grupo">
+                <label>Requisitos Exigidos</label>
+                <textarea id="vaga-requisitos" class="input-editavel" placeholder="Ex: Graduação em Direito, OAB ativa..."></textarea>
+            </div>
+
+            <button class="btn-principal" onclick="publicarVaga()">Divulgar Nova Vaga</button>
+            <div id="msg-vaga-sucesso" class="status-salvamento"><i class="fa-solid fa-circle-check"></i> Vaga publicada com sucesso!</div>
+
+            <h3 style="margin-top: 30px; font-weight: 400; text-transform: uppercase; font-size: 1rem; color: var(--accent);">Nossas Vagas Divulgadas</h3>
+            <div class="vagas-container" id="lista-vagas-empresa"></div>
+        </div>
+
+        <!-- PAINEL DO CANDIDATO (PROCURANDO EMPREGO) -->
+        <div id="perfil-candidato" class="tela-perfil">
+            <button class="btn-voltar" onclick="voltar()"><i class="fa-solid fa-arrow-left"></i> Sair</button>
+            
+            <div class="perfil-header">
+                <div>
+                    <h2>Buscar Oportunidades de Elite</h2>
+                    <p style="color: var(--texto-mutado); font-size: 0.85rem;">Consulte cargos, salários e aplique o seu currículo</p>
+                </div>
+            </div>
+
+            <div class="busca-container">
+                <input type="text" id="busca-cargo" class="input-editavel" placeholder="Procurar vaga por cargo desejado..." onkeyup="filtrarVagas()">
+            </div>
+
+            <h3 style="margin-bottom: 15px; font-weight: 400; text-transform: uppercase; font-size: 1rem; color: var(--accent);">Vagas Disponíveis</h3>
+            <div class="vagas-container" id="lista-vagas-candidato"></div>
+        </div>
+
+    </div>
+
+    <script>
+        let tipoSelecionado = 'candidato';
+
+        let bancoVagas = [
+            {
+                id: 1,
+                cargo: "Advogado Corporativo Pleno",
+                salario: "18.500,00",
+                horario: "08h às 19h",
+                dias: "Segunda a Sexta",
+                requisitos: "OAB Ativa. Especialização em Fusões e Aquisições. Perfil focado em fechamento de acordos agressivos.",
+                curriculosRecebidos: 4
+            },
+            {
+                id: 2,
+                cargo: "Analista de Fusões Financeiras",
+                salario: "12.000,00",
+                horario: "09h às 18h",
+                dias: "Segunda a Sexta",
+                requisitos: "Formação em Economia ou Engenharia. Excel avançado e modelagem financeira.",
+                curriculosRecebidos: 2
+            }
+        ];
+
+        function selecionarTipo(tipo) {
+            tipoSelecionado = tipo;
+            document.getElementById('opt-candidato').classList.remove('ativo');
+            document.getElementById('opt-empresa').classList.remove('ativo');
+
+            if(tipo === 'candidato') {
+                document.getElementById('opt-candidato').classList.add('ativo');
+            } else {
+                document.getElementById('opt-empresa').classList.add('ativo');
+            }
+        }
+
+        function criarConta() {
+            document.getElementById('tela-registro').style.display = 'none';
+            if(tipoSelecionado === 'candidato') {
+                document.getElementById('perfil-candidato').style.display = 'block';
+                renderizarVagasCandidato();
+            } else {
+                document.getElementById('perfil-empresa').style.display = 'block';
+                renderizarVagasCampresas();
+                renderizarVagasEmpresa();
+            }
+        }
+
+        function voltar() {
+            document.getElementById('perfil-candidato').style.display = 'none';
+            document.getElementById('perfil-empresa').style.display = 'none';
+            document.getElementById('tela-registro').style.display = 'block';
+        }
+
+        function publicarVaga() {
+            const cargo = document.getElementById('vaga-cargo').value;
+            const salario = document.getElementById('vaga-salario').value;
+            const horario = document.getElementById('vaga-horario').value;
+            const dias = document.getElementById('vaga-dias').value;
+            const requisitos = document.getElementById('vaga-requisitos').value;
+
+            if(!cargo || !salario || !requisitos) {
+                alert('Por favor, preencha no mínimo Cargo, Salário e Requisitos.');
+                return;
+            }
+
+            const novaVaga = {
+                id: Date.now(),
+                cargo,
+                salario,
+                horario: horario || 'A combinar',
+                dias: dias || 'Segunda a Sexta',
+                requisitos,
+                curriculosRecebidos: 0
+            };
+
+            bancoVagas.unshift(novaVaga);
+            renderizarVagasEmpresa();
+
+            document.getElementById('vaga-cargo').value = '';
+            document.getElementById('vaga-salario').value = '';
+            document.getElementById('vaga-horario').value = '';
+            document.getElementById('vaga-dias').value = '';
+            document.getElementById('vaga-requisitos').value = '';
+
+            const msg = document.getElementById('msg-vaga-sucesso');
+            msg.style.display = 'block';
+            setTimeout(() => msg.style.display = 'none', 3000);
+        }
+
+        function renderizarVagasEmpresa() {
+            const container = document.getElementById('lista-vagas-empresa');
+            container.innerHTML = '';
+
+            if(bancoVagas.length === 0) {
+                container.innerHTML = '<p style="color: var(--texto-mutado); font-style: italic;">Nenhuma vaga publicada.</p>';
+                return;
+            }
+
+            bancoVagas.forEach(vaga => {
+                container.innerHTML += `
+                    <div class="vaga-card">
+                        <span class="vaga-badge-contador"><i class="fa-solid fa-file-invoice"></i> ${vaga.curriculosRecebidos} recebidos</span>
+                        <h4>${vaga.cargo}</h4>
+                        <div class="vaga-detalhes">
+                            <span><i class="fa-solid fa-money-bill-wave"></i> R$ ${vaga.salario}</span>
+                            <span><i class="fa-solid fa-clock"></i> ${vaga.horario}</span>
+                            <span><i class="fa-solid fa-calendar-days"></i> ${vaga.dias}</span>
+                        </div>
+                        <div class="vaga-requisitos">
+                            <strong>Requisitos:</strong> ${vaga.requisitos}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderizarVagasCandidato(vagasFiltradas = null) {
+            const container = document.getElementById('lista-vagas-candidato');
+            container.innerHTML = '';
+            
+            const vagasParaExibir = vagasFiltradas || bancoVagas;
+
+            if(vagasParaExibir.length === 0) {
+                container.innerHTML = '<p style="color: var(--texto-mutado); font-style: italic;">Nenhuma vaga compatível encontrada.</p>';
+                return;
+            }
+
+            vagasParaExibir.forEach(vaga => {
+                container.innerHTML += `
+                    <div class="vaga-card">
+                        <h4>${vaga.cargo}</h4>
+                        <div class="vaga-detalhes">
+                            <span><i class="fa-solid fa-money-bill-wave"></i> R$ ${vaga.salario}</span>
+                            <span><i class="fa-solid fa-clock"></i> ${vaga.horario}</span>
+                            <span><i class="fa-solid fa-calendar-days"></i> ${vaga.dias}</span>
+                        </div>
+                        <div class="vaga-requisitos">
+                            <strong>Exigências:</strong> ${vaga.requisitos}
+                        </div>
+                        <button class="btn-vaga-acao" onclick="enviarCurriculoSimulado(${vaga.id}, this)">
+                            <i class="fa-solid fa-paper-plane"></i> Enviar Currículo
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function filtrarVagas() {
+            const termo = document.getElementById('busca-cargo').value.toLowerCase();
+            const filtradas = bancoVagas.filter(vaga => vaga.cargo.toLowerCase().includes(termo));
+            renderizarVagasCandidato(filtradas);
+        }
+
+        function enviarCurriculoSimulado(idVaga, botao) {
+            const vaga = bancoVagas.find(v => v.id === idVaga);
+            if(vaga) {
+                vaga.curriculosRecebidos++;
+                botao.innerHTML = '<i class="fa-solid fa-check"></i> Currículo Enviado';
+                botao.style.borderColor = '#4ade80';
+                botao.style.color = '#4ade80';
+                botao.disabled = true;
+                alert(`Sucesso! Seu currículo foi despachado diretamente para a mesa de análise desta vaga.`);
+            }
+        }
+    </script>
+</body>
+</html>
